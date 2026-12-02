@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'ポケモンおでかけ帳',
+    url: new URL('/', Astro.site).href,
+    inLanguage: 'ja',
+    description: 'ポケパーク カントーと新作ゲームの予定を1か所にまとめる非公式ガイド',
+  },
+];
+---
+
+<BaseLayout title="ポケモンおでかけ帳" description="ポケパーク カントーと新作ゲームの予定を1か所にまとめる非公式ガイド" jsonLd={jsonLd}>
+  <h1>ポケモンの発売・予約・お出かけ予定を1か所に</h1>
+  <p>このサイトは、屋内型施設「ポケパーク カントー」と新作ゲーム『ぽこ あ ポケモン』を軸に、ポケモンの発売・予約・お出かけ情報を公式発表に基づいてまとめる非公式ガイドです。子どもと一緒の家族にも、孫へのプレゼントを選ぶ世代にも使えるよう、価格と日付を表で整理します。</p>
+  <p>チケットやソフトの価格・発売日は各記事の確認日時点の公式情報です。購入・予約の前に、公式ページで最新の条件を確認してください。</p>
+  <p>本サイトは非公式ファンサイトであり、権利者とは関係ありません。</p>
+
+  <h2>4つの柱</h2>
+  <ul>
+    <li><strong>ポケパーク カントー案内</strong>：チケット・アクセス・周辺の宿をまとめ、楽天トラベルにつなぐ柱</li>
+    <li><strong>ゲームの選び方</strong>：対応機種の表、年齢別のおすすめ、予約先を扱う柱</li>
+    <li><strong>発売日カレンダー</strong>：ゲーム・書籍・イベントの日付を一覧にする柱</li>
+    <li><strong>ギフトガイド</strong>：孫や子どもへのプレゼントを予算別に選ぶ柱</li>
+  </ul>
+
+  <h2>新しい記事</h2>
+  {
+    articles.length === 0 ? (
+      <p>記事は準備中です。</p>
+    ) : (
+      <ul class="card-list">
+        {articles.map((a) => (
+          <li class="card">
+            <span class="pillar-badge">{a.data.pillar}</span>
+            <a href={`/articles/${a.id}/`}>{a.data.title}</a>
+            <p>{a.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>
