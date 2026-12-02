@@ -1,5 +1,6 @@
 ---
 title: "ポケモン図鑑・絵本の選び方｜対象年齢つきで比べるポイント"
+image: "/images/picture-books-compare.png"
 description: "ポケモンの図鑑や絵本について、対象年齢と内容の違いで選ぶ方法を整理しました。孫へのプレゼント選びにも使える基準です。"
 pillar: "ギフトガイド"
 pubDate: 2026-12-03

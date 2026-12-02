@@ -1,5 +1,6 @@
 ---
 title: "子どもに最初に買うポケモンソフトの選び方｜年齢別の比較表"
+image: "/images/first-pokemon-for-kids.png"
 description: "子どもに初めてポケモンのゲームを買うときの選び方を、年齢と遊び方の観点で整理しました。公式の対象年齢表示をもとに選ぶ前提です。"
 pillar: "ゲームの選び方"
 pubDate: 2026-12-03

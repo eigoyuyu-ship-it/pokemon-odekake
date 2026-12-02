@@ -1,5 +1,6 @@
 ---
 title: "Switch 2で遊べるポケモンソフトの調べ方"
+image: "/images/switch2-pokemon-list.png"
 description: "Nintendo Switch 2で遊べるポケモン作品について、公式ストアでの確認手順と、版の違いで注意すべき点を整理しました。"
 pillar: "ゲームの選び方"
 pubDate: 2026-12-03
